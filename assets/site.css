@@ -411,6 +411,10 @@ box-shadow:inset 0 2px 3px rgba(0,0,0,0.25); }
 .g-sd[data-state="over"] canvas{ cursor:default; }
 .g-sd canvas:focus-visible{ outline-offset:-3px; outline-color:var(--g-ship); }
 
+.g-fs{ justify-self:stretch; }
+.g-fs canvas{ display:block; width:100%; cursor:pointer; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; touch-action:manipulation; }
+.g-fs[data-state="run"] canvas{ touch-action:none; outline:none; }   
+
 
 .sketch{ position:fixed; left:0; top:0; z-index:60; width:11.5rem; padding:0.55rem 0.65rem 0.5rem;
 background:var(--paper); color:var(--ink); border:1px solid var(--line-strong); border-radius:4px;

@@ -348,6 +348,64 @@ if (this.over) this.acc = 0;
 
 
 
+var FDT = 1 / 120, FV = 420, FG = 900, FR = 5, FX = 40, FV0 = 165, FV1 = 225, FGROUP = 76, FBUF = 0.12;
+
+function poemLines(text) {
+return text.split('\n').map(function (l) {
+return l.trim().replace(/« /g, '« ').replace(/ »/g, ' »').split(/ +/).filter(Boolean);
+}).filter(function (l) { return l.length; });
+}
+function FS(lines, measure, seed) {
+var rnd = rng(seed || 7), obs = [], me = this;
+lines.forEach(function (l, li) {
+var cur = null;
+l.forEach(function (w, wi) {
+var t = cur && cur.t + ' ' + w, mw = t && measure(t);
+if (t && mw <= FGROUP) { cur.t = t; cur.w = mw; cur.n++; }
+else obs.push(cur = { t: w, w: measure(w), n: 1, first: wi === 0 && li > 0 });
+});
+});
+var x = FX + FV0 * 1.9;
+obs.forEach(function (o, i) {
+var v = FV0 + (FV1 - FV0) * i / Math.max(1, obs.length - 1);
+if (o.first) x += v * 0.3;
+o.x = x; x += o.w + v * (0.95 + 0.4 * rnd());
+});
+this.obs = obs; this.words = obs.reduce(function (n, o) { return n + o.n; }, 0);
+this.len = obs.length ? obs[obs.length - 1].x + obs[obs.length - 1].w - FX : 1;
+this.d = 0; this.y = 0; this.vy = 0; this.buf = 0; this.acc = 0; this.ticks = 0;
+this.over = false; this.won = false; this.hit = null; me.i = 0;
+}
+FS.prototype.speed = function () { return FV0 + (FV1 - FV0) * Math.min(1, this.d / this.len); };
+FS.prototype.jump = function () { if (!this.over) this.buf = FBUF; };
+FS.prototype.passed = function () { var n = 0, k; for (k = 0; k < this.i; k++) n += this.obs[k].n; return n; };
+FS.prototype.tick = function () {
+if (this.over) return;
+this.ticks++;
+if (this.buf > 0) {
+if (this.y === 0) { this.vy = FV; this.buf = 0; }
+else this.buf -= FDT;
+}
+if (this.y > 0 || this.vy > 0) {
+this.y += this.vy * FDT; this.vy -= FG * FDT;
+if (this.y <= 0) { this.y = 0; this.vy = 0; }
+}
+this.d += this.speed() * FDT;
+var o = this.obs[this.i];
+if (o) {
+var a = o.x - this.d;
+if (a + o.w < FX - FR) this.i++;
+else if (a + 2 < FX + FR && a + o.w - 2 > FX - FR && this.y < FH) { this.over = true; this.hit = o; }
+} else if (this.y === 0) { this.over = this.won = true; }
+};
+var FH = 13;
+FS.prototype.advance = function (dt) {
+this.acc += Math.min(dt, 0.1);
+while (this.acc >= FDT && !this.over) { this.acc -= FDT; this.tick(); }
+};
+
+
+
 function digitColumn(e) {
 if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return -1;
 return /^[1-7]$/.test(e.key) ? +e.key - 1 : -1;
@@ -610,8 +668,105 @@ cw = ui.board.clientWidth;
 fresh(); state(); size();
 }
 
+ 
+function mountFS(host) {
+var poems = document.querySelectorAll('.card-poem'), poem = poems[poems.length - 1];
+if (!poem) return;
+var lines = poemLines([].map.call(poem.querySelectorAll('.strophe'), function (p) { return p.textContent; }).join('\n'));
+var game, run = false, raf = 0, last = 0, ended = 0, cw = 0, CH = 150, BASE = 124, col = {}, font = '';
+var ui = chrome(host, press, true), cv = el('canvas'), ctx = cv.getContext('2d');
+ui.board.className = 'g-fs'; ui.board.appendChild(cv);
+cv.tabIndex = 0; cv.setAttribute('role', 'img');
+cv.setAttribute('aria-label', 'Full stop: a dot runs along a line and jumps over the words of the poem.');
+
+function colours() {
+var cs = getComputedStyle(document.documentElement);
+['ink', 'line-strong', 'accent'].forEach(function (k) { col[k] = cs.getPropertyValue('--' + k).trim() || '#888'; });
+font = '22px ' + (cs.getPropertyValue('--serif').trim() || 'serif');
+}
+function fresh() {
+ctx.font = font;
+game = new FS(lines, function (t) { return ctx.measureText(t).width; });
+}
+function state() {
+ui.board.setAttribute('data-state', run ? 'run' : game.over ? 'over' : 'still');
+ui.btn.textContent = run ? 'Pause' : game.over ? 'Again' : game.ticks ? 'Resume' : 'Play';
+ui.st.textContent = game.won ? 'The end.' : game.over ? game.passed() + ' of ' + game.words + ' words.' : !run && game.ticks ? 'Paused.' : '';
+}
+function size() {
+var w = ui.board.clientWidth, dpr = window.devicePixelRatio || 1;
+if (!w) return;
+cw = w; cv.style.height = CH + 'px';
+cv.width = Math.round(w * dpr); cv.height = Math.round(CH * dpr);
+draw();
+}
+function draw() {
+var k = cv.height / CH, g = game;
+ctx.setTransform(k, 0, 0, k, 0, 0);
+ctx.clearRect(0, 0, cw, CH);
+ctx.fillStyle = col['line-strong']; ctx.fillRect(0, BASE + 1, cw, 1);
+ctx.font = font; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col.ink;
+if (g.won) {
+var t = lines[lines.length - 1].join(' ');
+ctx.fillText(t, 0, BASE);
+ctx.fillStyle = col.accent; ctx.beginPath(); ctx.arc(ctx.measureText(t).width + 5, BASE - 2, 2.5, 0, 7); ctx.fill();
+return;
+}
+g.obs.forEach(function (o) {
+var x = o.x - g.d;
+if (x > cw || x + o.w < 0) return;
+ctx.fillText(o.t, x, BASE);
+if (o === g.hit) ctx.fillRect(x, BASE + 4, o.w, 2);
+});
+ctx.beginPath(); ctx.arc(FX, BASE - FR - g.y, g.hit ? FR - 1 : FR, 0, 7);
+if (g.hit) { ctx.strokeStyle = col.accent; ctx.lineWidth = 2; ctx.stroke(); }
+else { ctx.fillStyle = col.accent; ctx.fill(); }
+}
+function frame(t) {
+raf = 0;
+if (!run) return;
+game.advance(last ? (t - last) / 1000 : 0); last = t;
+draw();
+if (game.over) { ended = Date.now(); stop(); }
+else raf = requestAnimationFrame(frame);
+}
+function play() { run = true; last = 0; state(); if (!raf) raf = requestAnimationFrame(frame); }
+function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; run = false; state(); }
+function press() {
+if (run) { stop(); return; }
+if (game.over) fresh();
+cv.focus({ preventScroll: true });
+play(); draw();
+}
+function act() {
+if (run) game.jump();
+else if (!game.over || Date.now() - ended > 500) press();
+}
+cv.addEventListener('pointerdown', function (e) { if (e.button === 0) { e.preventDefault(); cv.focus({ preventScroll: true }); act(); } });
+cv.addEventListener('keydown', function (e) {
+if (e.ctrlKey || e.metaKey || e.altKey) return;
+if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'Enter') { if (e.key === 'ArrowUp' && !run) return; e.preventDefault(); if (!e.repeat) act(); }
+else if (run && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) { e.preventDefault(); stop(); }
+});
+if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+es.forEach(function (x) { if (run && x.intersectionRatio < 0.5) stop(); });
+}, { threshold: [0, 0.5] }).observe(cv);
+document.addEventListener('visibilitychange', function () { if (document.hidden && run) stop(); });
+window.addEventListener('blur', function () { if (run) stop(); });
+function retheme() { colours(); draw(); }
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+if (window.matchMedia) {
+var mq = matchMedia('(prefers-color-scheme: dark)');
+if (mq.addEventListener) mq.addEventListener('change', retheme);
+}
+if (window.ResizeObserver) new ResizeObserver(function () { if (ui.board.clientWidth !== cw) size(); }).observe(ui.board);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!game.ticks) { fresh(); draw(); } });
+
+colours(); fresh(); state(); size();
+}
+
 if (typeof document !== 'undefined') {
-var mount = { ttt: mountTTT, c4: mountC4, sd: mountSD };
+var mount = { ttt: mountTTT, c4: mountC4, sd: mountSD, fs: mountFS };
 [].forEach.call(document.querySelectorAll('[data-game]'), function (card) {
 var host = card.querySelector('.g-play'), f = mount[card.getAttribute('data-game')];
 if (host && f && !host.hasAttribute('data-ready')) { host.setAttribute('data-ready', ''); f(host); }
@@ -620,6 +775,6 @@ if (host && f && !host.hasAttribute('data-ready')) { host.setAttribute('data-rea
 if (typeof module === 'object' && module.exports) {
 module.exports = { tttBest: tttBest, tttLine: tttLine, tttFull: tttFull, tttGame: tttGame, Game: Game, Search: Search, c4Best: c4Best, c4Game: c4Game,
 digitColumn: digitColumn, arrowTarget: arrowTarget, heldActivation: heldActivation, W: W, H: H, WIN: WIN,
-SD: SD, SD_DT: SDT, SD_W: SW, SD_SHIP_Y: SHIP_Y, SD_SHIP_H: SHIP_H };
+FS: FS, FS_DT: FDT, FS_X: FX, poemLines: poemLines, SD: SD, SD_DT: SDT, SD_W: SW, SD_SHIP_Y: SHIP_Y, SD_SHIP_H: SHIP_H };
 }
 })(this);
