@@ -1,0 +1,34 @@
+# Stefan Herytash
+
+> AI researcher and trained mathematician, Assistant Professor at the Institute for Strategy, Technology and Organization, WU Vienna (Vienna University of Economics and Business).
+
+He studies how businesses and society can create value with AI. One stream asks how language models can simulate human behavior. The other asks how to integrate them into science and work to achieve what was out of reach before.
+
+## Position and education
+- Assistant Professor, WU Vienna, Institute for Strategy, Technology and Organization, since 2026
+- Visiting Scholar, Stanford University (SCANCOR), January to March 2027
+- PhD in Management (Dr. oec. publ.), LMU Munich, 2026, summa cum laude; thesis: Simulating Human Decision-Making with Large Language Models
+- Master of Research in Business, LMU Munich; MSc in Mathematics, University of Zurich; BSc in Mathematics, Vienna University of Technology
+
+## Papers
+- Herytash, S., When and How to Integrate AI Simulations into Behavioral Experimentation. Revise & Resubmit at International Journal of Research in Marketing (AJG 4).
+- Koll, O., Datta, H., … Herytash, S., … van Heerde, H. J. (265 authors), How Researchers' Analytical Decisions Impact Brand Price Elasticity Estimates: Insights from a Many-Analyst Study. Revise & Resubmit at International Journal of Research in Marketing (AJG 4).
+- Herytash, S., After the Fax Machine Burns: Journal Certification When Everything Is Published. Under review at Management Science (FT50) as a Discussion Paper, in response to Bhargava et al. (2026) and Terwiesch (2026).
+- Herytash, S., Sounding like AI Costs Ratings, Even for Strong Papers. Submitted to Research Policy (FT50) as a Research Note.
+- Herytash, S., Language Model Crowds Add to Expert Forecasts of Effect Sizes. In preparation.
+- Herytash, S., Who Should Get Smartwatch Heart Alerts Depends on What the Watch Finds. In preparation.
+- Herytash, S., Lettl, C., Who Innovates When AI Writes the Code. In preparation.
+- Herytash, S., Hiring After Sharp and Slow Losses. In preparation.
+- Herytash, S., Silicon Sampler: Running Survey Experiments With Language-Model Respondents, With Recorded Safeguards and Human Anchors. In preparation.
+- Binz, M., Akata, E., … Herytash, S., … Schulz, E. (79 authors), Post-training Makes Large Language Models Less Human-like. arXiv:2605.07632. Preprint. Introduces the Psych-201 dataset.
+
+## Teaching
+Agentic AI in Strategy & Innovation, Strategy and Innovation, Vienna Innovation Program, Business Project (WU Vienna); thesis track Applied AI in Strategy & Innovation; earlier at LMU Munich, Seminar on AI in Marketing.
+
+## Open to
+Research collaborations with scholars and companies, talks and research seminars, thesis supervision.
+
+## More
+- Website and CV: https://sherytash.github.io/ and https://sherytash.github.io/cv/
+- ORCID: https://orcid.org/0000-0002-6642-4397
+- Contact: through the contact form on the website
