@@ -4,12 +4,7 @@
 const papers = document.querySelector('.ab-papers');
 if (!papers) return;
 const groups = [...papers.querySelectorAll('.ps-group')];
-const sup = n => { const s = document.createElement('sup'); s.className = 'mx-n'; s.textContent = '(' + n + ')'; return s; };
-
 const h = papers.querySelector(':scope > h2');
-const total = papers.querySelectorAll('.ps-card').length;
-if (h) h.append(sup(total));
-groups.forEach(g => g.querySelector('h2')?.append(sup(g.querySelectorAll('.ps-card').length)));
 
 const view = document.createElement('div');
 view.className = 'mx-view'; view.setAttribute('role', 'group'); view.setAttribute('aria-label', 'Show papers as');
@@ -22,10 +17,10 @@ setView('list');
 
 const bar = document.createElement('div');
 bar.className = 'mx-filter'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Show papers by status');
-const mk = (label, n, key) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = key;
-b.setAttribute('aria-pressed', key === 'all'); b.textContent = label; const s = document.createElement('sup'); s.textContent = n; b.append(s); return b; };
-bar.append(mk('All', total, 'all'));
-groups.forEach((g, i) => bar.append(mk(g.querySelector('h2').firstChild.textContent.trim(), g.querySelectorAll('.ps-card').length, String(i))));
+const mk = (label, key) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = key;
+b.setAttribute('aria-pressed', key === 'all'); b.textContent = label; return b; };
+bar.append(mk('All', 'all'));
+groups.forEach((g, i) => bar.append(mk(g.querySelector('h2').textContent.trim(), String(i))));
 bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
 bar.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b));
 groups.forEach((g, i) => g.classList.toggle('mx-off', b.dataset.k !== 'all' && b.dataset.k !== String(i))); });
