@@ -152,19 +152,18 @@ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; line-cla
 .ab-role{ display:none!important; }
 .ab-lede{ font-size:clamp(1.55rem, 1.1rem + 1.5vw, 2.45rem)!important; line-height:1.18!important; letter-spacing:-0.022em!important; max-width:34ch; margin-top:1.1rem!important; }
 .mx-facts{ margin:1.8rem 0 0; padding-top:0.9rem; border-top:1px solid var(--ink); display:grid; gap:0.3rem; justify-items:start;
-font-family:var(--mono); font-size:0.74rem; line-height:1.5; letter-spacing:0.02em; color:var(--ink-soft); max-width:46rem; }
+font-family:var(--sans); font-size:0.9rem; line-height:1.5; color:var(--ink-soft); max-width:46rem; }
 .mx-facts b{ font-weight:500; color:var(--ink); }
-.mx-facts .mx-cv{ margin-top:0.8rem; display:inline-flex; gap:0.4rem; }
-.mx-facts .mx-cv a{ font-family:var(--mono); color:var(--on-accent); background:var(--accent); text-decoration:none; padding:0.32rem 0.7rem; border-radius:3px; letter-spacing:0.06em; }
-.mx-facts .mx-cv a + a{ background:transparent; color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
-.mx-facts .mx-cv a:hover{ background:var(--accent-lift); color:var(--on-accent); }
+.mx-facts .mx-cv{ margin-top:0.6rem; display:inline-flex; gap:1.2rem; }
+.mx-facts .mx-cv a{ color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:0.2em; }
+.mx-facts .mx-cv a:hover{ color:var(--accent); }
 
 
 .ab-papers > h2{ font-size:clamp(3.2rem, 2rem + 6vw, 7.5rem)!important; line-height:0.9!important; letter-spacing:-0.045em!important; margin-bottom:1.2rem!important; }
 
 
 .ps-group{ margin-top:2.6rem!important; }
-.ps-group h2{ border-top:1px solid var(--ink)!important; font-family:var(--mono)!important; letter-spacing:0.08em!important; margin-bottom:0!important; }
+.ps-group h2{ border-top:1px solid var(--ink)!important; font:600 0.95rem/1.4 var(--sans)!important; letter-spacing:0!important; text-transform:none!important; color:var(--ink)!important; margin-bottom:0!important; }
 .ps-list{ display:block!important; }
 .ps-card{ display:grid!important; grid-template-columns:minmax(0, 1fr) minmax(0, 17rem)!important; column-gap:clamp(1.5rem, 4vw, 4rem)!important;
 padding:1.15rem 0 1.25rem!important; margin:0!important; border-bottom:1px solid var(--line)!important; position:relative; }
@@ -188,19 +187,11 @@ background:transparent!important; border:1px solid var(--line); transition:borde
 .ps-card .vis figcaption{ display:none; }
 
 
-.mx-filter{ position:fixed; z-index:25; left:50%; bottom:calc(1.1rem + env(safe-area-inset-bottom)); transform:translate(-50%, 180%);
-display:flex; gap:2px; padding:4px; background:var(--ink); border-radius:6px; transition:transform .35s cubic-bezier(.2,.7,.2,1); max-width:calc(100vw - 2rem); overflow-x:auto; scrollbar-width:none; }
-.mx-filter.on{ transform:translate(-50%, 0); }
-.mx-filter button{ all:unset; cursor:pointer; white-space:nowrap; font-family:var(--mono); font-size:0.7rem; letter-spacing:0.04em; color:var(--paper); opacity:.7; padding:0.45rem 0.65rem; border-radius:4px; }
-.mx-filter button[aria-pressed="true"]{ background:var(--paper); color:var(--ink); opacity:1; }
-.mx-filter button:focus-visible{ outline:2px solid var(--lamp); outline-offset:1px; }
-.ps-group.mx-off{ display:none; }
-
 @media (max-width:720px){
 .ab-hello{ display:block!important; }
 .ab-hello > img{ float:none!important; width:6.5rem!important; max-width:none!important; margin:0 0 1.2rem!important; }
 }
-@media (prefers-reduced-motion:reduce){ .ps-card::before, .ps-card h3 a, .mx-filter, .mx-float{ transition:none; } }
+@media (prefers-reduced-motion:reduce){ .ps-card::before, .ps-card h3 a, .mx-float{ transition:none; } }
 @media (max-width:860px){
 .ps-card{ grid-template-columns:1fr!important; }
 .ps-card .ps-meta{ grid-column:1!important; grid-row:auto!important; padding-top:0.5rem; }
@@ -215,7 +206,6 @@ display:flex; gap:2px; padding:4px; background:var(--ink); border-radius:6px; tr
 .mx-view button:focus-visible{ outline:2px solid var(--lamp); outline-offset:1px; }
 .ab-papers.mx-list .deck{ display:none!important; }
 .ab-papers.mx-deck .ps-group{ display:none!important; }
-body:has(.ab-papers.mx-deck) .mx-filter{ display:none; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://sherytash.github.io/#page","url":"https://sherytash.github.io/","inLanguage":"en","mainEntity":{"@id":"https://sherytash.github.io/#person"}},{"@type":"Person","@id":"https://sherytash.github.io/#person","name":"Stefan Herytash","alternateName":"Dr. Stefan Herytash","jobTitle":"Assistant Professor","url":"https://sherytash.github.io/","image":{"@type":"ImageObject","url":"https://sherytash.github.io/assets/portrait-web.jpg"},"description":"Dr. Stefan Herytash is an AI researcher, a trained mathematician and Assistant Professor at the Institute for Strategy, Technology and Organization at WU Vienna. He studies how businesses and society can create value with AI.","worksFor":{"@type":"Organization","name":"Institute for Strategy, Technology and Organization","parentOrganization":{"@type":"CollegeOrUniversity","name":"WU Vienna","alternateName":"Vienna University of Economics and Business","url":"https://www.wu.ac.at/"}},"alumniOf":[{"@type":"CollegeOrUniversity","name":"LMU Munich","url":"https://www.lmu.de/"},{"@type":"CollegeOrUniversity","name":"University of Zurich","url":"https://www.uzh.ch/"},{"@type":"CollegeOrUniversity","name":"TU Wien","url":"https://www.tuwien.at/"}],"knowsAbout":["Post-AI institutions","AI-native methods","AI and how knowledge is produced and judged","Large language models as simulated research participants","Synthetic respondents in behavioral experiments","Science of science","Journal certification and peer review","Consumer behavior","Behavioral experiments in marketing","Marketing","Strategy","Innovation","Pay transparency and labor markets","Consumer wearables and health management"],"sameAs":["https://www.linkedin.com/in/stefan-herytash-606437253/","https://www.wu.ac.at/en/ifsto/institut/team/dr-stefan-herytash","https://orcid.org/0000-0002-6642-4397"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"https://orcid.org/0000-0002-6642-4397"}}]}</script>
 <meta name="description" content="Stefan Herytash, AI researcher and Assistant Professor at WU Vienna. Research on how businesses and society can create value with AI.">
@@ -380,7 +370,7 @@ body:has(.ab-papers.mx-deck) .mx-filter{ display:none; }
 
   <script src="/assets/site.js?v=8756ebca" defer></script>
   <script src="/assets/deck.js?v=cfc3be1d" defer></script>
-  <script src="/assets/papers-view.js?v=e112eefa" defer></script>
+  <script src="/assets/papers-view.js?v=e7185b2e" defer></script>
 
 
 
