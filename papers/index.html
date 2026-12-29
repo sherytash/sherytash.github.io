@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#161B26" media="(prefers-color-scheme: dark)">
 <script>(function(d){if(window.Promise&&Promise.prototype.finally)d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/fonts.css?v=aea717b2">
-<link rel="stylesheet" href="/assets/site.css?v=0cc19d41">
+<link rel="stylesheet" href="/assets/site.css?v=4310b3e5">
 <link rel="stylesheet" href="/assets/vis.css?v=c63e6f43">
 <style>
 
@@ -34,33 +34,9 @@ line-height:1.18; letter-spacing:-0.01em; }
 .cv-key{ display:flex; flex-wrap:wrap; gap:0.4rem 1.4rem; margin:0; font-size:0.9rem; line-height:1.4; }
 .cv-key .cv-cl{ color:var(--cl); }
 .cv-key .cv-cl svg{ width:0.7rem; height:0.7rem; }
-.ps-group{ margin:2.2rem 0 0; }
-.ps-group h2{ margin:0 0 1rem; padding-top:1.2rem; border-top:1px solid var(--line); font-family:var(--mono);
-font-weight:400; font-size:0.6875rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
-.ps-list{ list-style:none; margin:0; padding:0; display:grid; gap:2rem 2.5rem; grid-template-columns:minmax(0, 1fr); }
-.ps-card{ min-width:0; }
-.ps-card h3{ margin:0 0 0.5rem; font-family:var(--serif); font-weight:400; font-size:1.3rem; line-height:1.25;
-letter-spacing:-0.005em; display:flex; gap:0.55rem; align-items:baseline; }
-.ps-card h3 i{ font-style:normal; }
-.ps-card h3 .cv-cl{ flex:none; color:var(--cl, var(--ink-soft)); }
-.ps-card h3 .cv-cl svg{ width:0.7rem; height:0.7rem; }
-.ps-card h3 a{ color:inherit; text-decoration-color:var(--line-strong); text-underline-offset:0.2em; }
-.ps-card h3 a:hover{ color:var(--accent); }
-.ps-card h3 a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
-.ps-meta{ margin:0; font-size:0.9rem; line-height:1.55; color:var(--ink-soft); }
-.ps-meta .cv-g{ color:var(--accent); font-style:italic; font-family:var(--serif); font-size:1.04em; }
-.ps-card .vis{ max-width:30rem; margin:0.9rem 0 0; }
-@media (min-width:1000px){
-.ps-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:start; }
-}
 
-@media (min-width:1600px){
-.ps-list{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width:2200px){ .ps-list{ grid-template-columns:repeat(4, minmax(0, 1fr)); } }
 @media print{
 main{ padding-top:0; }
-.ps-card{ break-inside:avoid; }
 }
 
 .vis[data-vis="ai-simulations"] .fc-q{ fill:none; stroke:var(--vis-ref); stroke-width:0.9; }
@@ -104,7 +80,7 @@ main{ padding-top:0; }
 <meta name="twitter:image:alt" content="Stefan Herytash, Assistant Professor at WU Vienna">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="page-doc page-paper">
+<body class="page-doc page-paper page-list">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="name" href="/"><span>Stefan Herytash</span></a>
@@ -122,7 +98,7 @@ main{ padding-top:0; }
   <main id="main">
     <h1>Research</h1>
     <p class="cv-key" role="group" aria-label="Research themes"><span class="cv-cl cv-cl-ai"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg>AI-native methods</span><span class="cv-cl cv-cl-sci"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg>Post-AI institutions</span></p>
-    <section class="ps-group" aria-labelledby="ps-0"><h2 id="ps-0">Revise &amp; Resubmit</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/ai-simulations/"><i>When and How to Integrate AI Simulations into Behavioral Experimentation</i></a></h3><p class="ps-meta">Herytash, S. · Revise &amp; Resubmit at International Journal of Research in Marketing (AJG 4).</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="ai-simulations" aria-label="Decision flowchart for choosing among LLM-only, hybrid and human-only designs. Bars: cost against the human-only budget. The 2–33% saving is the paper’s illustration at alignments 0.25 to 0.65; the alignment is measured in a pilot, not assumed.">
+    <section class="ps-group" aria-labelledby="ps-0"><h2 id="ps-0">Revise &amp; Resubmit</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/ai-simulations/"><i>When and How to Integrate AI Simulations into Behavioral Experimentation</i></a></h3><p class="ps-meta">Herytash, S. · Revise &amp; Resubmit at International Journal of Research in Marketing (AJG 4), revision submitted.</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="ai-simulations" aria-label="Decision flowchart for choosing among LLM-only, hybrid and human-only designs. Bars: cost against the human-only budget. The 2–33% saving is the paper’s illustration at alignments 0.25 to 0.65; the alignment is measured in a pilot, not assumed.">
 <svg class="vis-svg" viewBox="0 0 320 262" role="img" aria-labelledby="ai-simulations-vis-t ai-simulations-vis-d">
   <title id="ai-simulations-vis-t">Decision flowchart for choosing between LLM-only, hybrid and human-only designs</title>
   <desc id="ai-simulations-vis-d">If only the direction of an effect is needed, use the LLM simulation alone: it costs about nothing and ranks, nothing more. If the magnitude is needed, estimate the human–LLM alignment in a pilot. Above 0.10 use the hybrid prediction-powered design, which is unbiased and costs 2 to 33 percent less than a human-only study under the paper's illustrative alignments; otherwise use humans only, at the full budget.</desc>
@@ -188,8 +164,8 @@ main{ padding-top:0; }
   <text class="vis-label" x="180" y="226" text-anchor="middle">panel estimate Q̄</text>
 </svg>
 </figure></li></ul></section>
-    <section class="ps-group" aria-labelledby="ps-2"><h2 id="ps-2">Submitted</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><a href="/papers/ai-sounding/"><i>Sounding like AI Costs Ratings, Even for Strong Papers</i></a></h3><p class="ps-meta">Herytash, S. · Submitted to Research Policy (FT50) as a Research Note.</p></li></ul></section>
-    <section class="ps-group" aria-labelledby="ps-3"><h2 id="ps-3">In Preparation</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Language Model Crowds Add to Expert Forecasts of Effect Sizes</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Should Get Smartwatch Heart Alerts Depends on What the Watch Finds</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Innovates When AI Writes the Code</i></span></h3><p class="ps-meta">Herytash, S., Lettl, C.</p></li><li class="ps-card"><h3><span><i>Hiring After Sharp and Slow Losses</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Silicon Sampler: Running Survey Experiments With Language-Model Respondents, With Recorded Safeguards and Human Anchors</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/psych-201/"><i>Post-training Makes Large Language Models Less Human-like</i></a></h3><p class="ps-meta">Binz, M., Akata, E., … Herytash, S., … Schulz, E. (79 authors) · arXiv:2605.07632. Preprint. Introduces the Psych-201 dataset.</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="psych-201" aria-label="Experiment embeddings. Experiments in Psych-201 (filled) cover more of the space than Psych-101 (open); first two principal components of the experiment embeddings, from the paper. Psych-201: 208,021 participants, 25,906,599 behavioural responses.">
+    <section class="ps-group" aria-labelledby="ps-2"><h2 id="ps-2">Submitted</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><a href="/papers/ai-sounding/"><i>Sounding like AI Costs Ratings, Even for Strong Papers</i></a></h3><p class="ps-meta">Herytash, S. · Submitted to Research Policy (FT50) as a Research Note.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Running Qualtrics Studies With Language-Model Respondents Using Silicon Sampler</i></span></h3><p class="ps-meta">Herytash, S. · Submitted to Behavior Research Methods.</p></li></ul></section>
+    <section class="ps-group" aria-labelledby="ps-3"><h2 id="ps-3">In Preparation</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Language Model Crowds Add to Expert Forecasts of Effect Sizes</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Should Get Smartwatch Heart Alerts Depends on What the Watch Finds</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Innovates When AI Writes the Code</i></span></h3><p class="ps-meta">Herytash, S., Lettl, C.</p></li><li class="ps-card"><h3><span><i>Hiring After Sharp and Slow Losses</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/psych-201/"><i>Post-training Makes Large Language Models Less Human-like</i></a></h3><p class="ps-meta">Binz, M., Akata, E., … Herytash, S., … Schulz, E. (79 authors) · arXiv:2605.07632. Preprint. Introduces the Psych-201 dataset.</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="psych-201" aria-label="Experiment embeddings. Experiments in Psych-201 (filled) cover more of the space than Psych-101 (open); first two principal components of the experiment embeddings, from the paper. Psych-201: 208,021 participants, 25,906,599 behavioural responses.">
 <svg class="vis-svg" viewBox="0 0 320 176" role="img" aria-labelledby="psych-201-vis-t psych-201-vis-d">
   <title id="psych-201-vis-t">Experiment embeddings</title>
   <desc id="psych-201-vis-d">Scatter of experiments on the first two principal components of their embeddings: 101 Psych-201 experiments as filled dots and 44 Psych-101 experiments as open rings. The filled dots cover a wider area of the plane than the rings. Digitised from the paper's figure.</desc>

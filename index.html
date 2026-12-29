@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Gpi/50Ma+9VlxO/7EmNxhoU9PUQPKpXIZLIqRchbIHY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.openalex.org; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Stefan Herytash, Assistant Professor at WU Vienna</title>
+<title>Stefan Herytash, AI researcher and Assistant Professor at WU Vienna</title>
 <meta name="author" content="Stefan Herytash">
-<meta property="og:title" content="Stefan Herytash, Assistant Professor at WU Vienna">
+<meta property="og:title" content="Stefan Herytash, AI researcher and Assistant Professor at WU Vienna">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://sherytash.github.io/">
 <meta property="og:image" content="https://sherytash.github.io/assets/og-card.png">
@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#161B26" media="(prefers-color-scheme: dark)">
 <script>(function(d){if(window.Promise&&Promise.prototype.finally)d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/fonts.css?v=aea717b2">
-<link rel="stylesheet" href="/assets/site.css?v=0cc19d41">
+<link rel="stylesheet" href="/assets/site.css?v=4310b3e5">
 <link rel="stylesheet" href="/assets/vis.css?v=c63e6f43">
 <style>
 
@@ -33,43 +33,16 @@ align-items:start; margin-top:clamp(1rem, 6vh, 5rem); }
 .ab-role{ margin:0; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
 .ab-lede{ margin:0.9rem 0 0; font-family:var(--serif); font-size:clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
 line-height:1.5; letter-spacing:-0.003em; }
-
 .ab-papers{ margin:clamp(3.5rem, 10vh, 6.5rem) 0 0; }
-.ab-papers > h2{ margin:0 0 0.8rem; font:400 clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem)/1.1 var(--serif); letter-spacing:-0.01em; }
+.ab-papers h2#ab-papers-h{ margin:0; font:400 clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem)/1.1 var(--serif); letter-spacing:-0.01em; }
 .ab-papers .cv-key{ display:flex; flex-wrap:wrap; gap:0.4rem 1.4rem; margin:0; font-size:0.86rem; color:var(--ink-soft); }
 .ab-papers .cv-key .cv-cl{ color:var(--cl); }
 .ab-papers .cv-key .cv-cl svg{ width:0.7rem; height:0.7rem; }
-.ps-group{ margin:3rem 0 0; }
-.ps-group h2{ margin:0 0 1.8rem; padding-top:0.8rem; border-top:1px solid var(--ink); font:400 0.72rem/1.4 var(--sans);
-letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
-.ps-list{ list-style:none; margin:0; padding:0; }
-.ps-card{ display:grid; grid-template-columns:minmax(0, 20rem) minmax(0, 38rem); grid-template-rows:auto 1fr;
-column-gap:clamp(1.5rem, 4vw, 4rem); padding:0 0 2.4rem; margin:0 0 2.4rem; border-bottom:1px solid var(--line); }
-.ps-card:last-child{ border-bottom:0; margin-bottom:0; }
-.ps-card .vis{ grid-column:1; grid-row:1 / 3; margin:0; padding:0.8rem; background:var(--paper-tint); }
-.ps-card .vis figcaption{ display:none; }
-.ps-card h3{ grid-column:2; margin:0 0 0.5rem; font:400 1.35rem/1.3 var(--serif); letter-spacing:-0.005em;
-display:flex; gap:0.55rem; align-items:baseline; text-wrap:balance; }
-.ps-card h3 i{ font-style:normal; }
-.ps-card h3 .cv-cl{ flex:none; color:var(--cl, var(--ink-soft)); }
-.ps-card h3 .cv-cl svg{ width:0.62rem; height:0.62rem; }
-.ps-card h3 a{ color:inherit; text-decoration:none; }
-.ps-card h3 a:hover{ color:var(--accent); }
-.ps-meta{ grid-column:2; margin:0; font-size:0.9rem; line-height:1.55; color:var(--ink-soft); }
-.ps-meta .cv-g{ color:var(--ink); font-style:italic; font-family:var(--serif); font-size:1.06em; }
-.ps-card:not(:has(.vis)) h3, .ps-card:not(:has(.vis)) .ps-meta{ grid-column:2; }
 .ab-river{ display:block; max-width:44rem; margin:clamp(4rem, 12vh, 8rem) auto 0; color:var(--ink-soft); text-decoration:none; }
 .ab-river img{ display:block; width:100%; height:auto; filter:var(--motif-wash); }
 .ab-river span{ display:block; margin-top:-0.4rem; text-align:center; font:italic 400 0.98rem/1.4 var(--serif); }
 .ab-river:hover span{ color:var(--accent); }
 
-@media (min-width:1400px){
-.ps-list{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:clamp(3rem, 5vw, 6rem); align-items:start; }
-.ps-card{ grid-template-columns:minmax(0, 0.8fr) minmax(0, 1fr); }
-.ps-card:last-child{ border-bottom:1px solid var(--line); margin-bottom:2.4rem; }
-}
-@media (min-width:2200px){ .ps-list{ grid-template-columns:repeat(3, minmax(0, 1fr)); } }
-@media (max-width:860px){ .ps-card{ display:block; } .ps-card .vis{ max-width:30rem; margin-top:1.1rem; } .ps-card h3{ font-size:1.22rem; } }
 @media (max-width:720px){
 main{ padding-top:6.5rem; }
 
@@ -145,11 +118,12 @@ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; line-cla
 
 
 
-.ab-hello{ grid-template-columns:minmax(0, 1fr) minmax(0, 14rem)!important; gap:clamp(2rem, 6vw, 7rem)!important; align-items:end!important; max-width:78rem; }
-.ab-hello > img{ grid-column:2; grid-row:1; width:100%; }
+
+.ab-hello{ grid-template-columns:minmax(0, 1fr) minmax(0, clamp(15rem, 25vw, 21rem))!important; gap:clamp(2rem, 6vw, 7rem)!important; align-items:start!important; max-width:none; margin-top:clamp(0rem, 1.5vh, 1.5rem)!important; }
+.ab-hello > img{ grid-column:2; grid-row:1; width:100%; margin-top:0.5rem; }
 .ab-hello > div{ grid-column:1; grid-row:1; }
 .ab-role{ display:none!important; }
-.ab-lede{ font-size:clamp(1.55rem, 1.1rem + 1.5vw, 2.45rem)!important; line-height:1.18!important; letter-spacing:-0.022em!important; max-width:34ch; margin-top:1.1rem!important; }
+.ab-lede{ font-size:clamp(1.55rem, 1.1rem + 1.5vw, 2.45rem)!important; line-height:1.18!important; letter-spacing:-0.022em!important; max-width:34ch; margin-top:0!important; }
 .mx-facts{ margin:1.8rem 0 0; padding-top:0.9rem; border-top:1px solid var(--ink); display:grid; gap:0.3rem; justify-items:start;
 font-family:var(--sans); font-size:0.9rem; line-height:1.5; color:var(--ink-soft); max-width:46rem; }
 .mx-facts b{ font-weight:500; color:var(--ink); }
@@ -158,49 +132,27 @@ font-family:var(--sans); font-size:0.9rem; line-height:1.5; color:var(--ink-soft
 .mx-facts .mx-cv a:hover{ color:var(--accent); }
 
 
-.ab-papers > h2{ font-size:clamp(3.2rem, 2rem + 6vw, 7.5rem)!important; line-height:0.9!important; letter-spacing:-0.045em!important; margin-bottom:1.2rem!important; }
+.ab-papers{ margin-top:clamp(2.8rem, 7vh, 5rem)!important; }
+.ab-papers h2#ab-papers-h{ font-size:clamp(2.6rem, 1.9rem + 2.6vw, 4.6rem)!important; line-height:1!important; letter-spacing:-0.03em!important; margin:0!important; }
+
+.ps-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0.7rem 2rem; }
 
 
-.ps-group{ margin-top:2.6rem!important; }
-.ps-group h2{ border-top:1px solid var(--ink)!important; font:600 0.95rem/1.4 var(--sans)!important; letter-spacing:0!important; text-transform:none!important; color:var(--ink)!important; margin-bottom:0!important; }
-.ps-list{ display:block!important; }
-.ps-card{ display:grid!important; grid-template-columns:minmax(0, 1fr) minmax(0, 17rem)!important; column-gap:clamp(1.5rem, 4vw, 4rem)!important;
-padding:1.15rem 0 1.25rem!important; margin:0!important; border-bottom:1px solid var(--line)!important; position:relative; }
-.ps-card:last-child{ border-bottom:0!important; }
-.ps-card h3{ grid-column:1!important; font-size:clamp(1.35rem, 1.05rem + 1vw, 2.1rem)!important; line-height:1.12!important; letter-spacing:-0.018em!important; margin:0!important; }
-.ps-card h3 .cv-cl svg{ width:0.5em!important; height:0.5em!important; transform:translateY(-0.12em); }
-.ps-card .ps-meta{ grid-column:2!important; grid-row:1!important; align-self:start; font-size:0.8rem!important; line-height:1.5!important; padding-top:0.35rem; }
-.ps-card h3 a{ background:linear-gradient(var(--cl), var(--cl)) 0 100% / 0 1px no-repeat; transition:background-size .3s ease, color .2s; }
-.ps-card:hover h3 a{ color:var(--cl)!important; background-size:100% 1px; }
-.ps-card:has(.cv-cl-ai){ --cl:var(--cl-ai); } .ps-card:has(.cv-cl-sci){ --cl:var(--cl-sci); }
-.ps-card::before{ content:""; position:absolute; left:calc(-1 * clamp(0.6rem, 1.2vw, 1.2rem)); top:1.3rem; bottom:1.4rem; width:2px; background:var(--cl); transform:scaleY(0); transform-origin:top; transition:transform .3s ease; }
-.ps-card:hover::before{ transform:scaleY(1); }
-
-
-.ps-card{ grid-template-columns:minmax(0, 1fr) minmax(0, 19rem)!important; grid-template-rows:auto 1fr!important; }
-.ps-card h3{ grid-column:1!important; grid-row:1!important; }
-.ps-card .ps-meta{ grid-column:1!important; grid-row:2!important; padding-top:0.55rem!important; max-width:40rem; }
-.ps-card .vis{ display:block!important; grid-column:2!important; grid-row:1 / 3!important; margin:0!important; max-width:none!important; padding:0.6rem!important;
-background:transparent!important; border:1px solid var(--line); transition:border-color .3s; }
-.ps-card:hover .vis{ border-color:var(--cl); }
-.ps-card .vis figcaption{ display:none; }
 
 
 @media (max-width:720px){
 .ab-hello{ display:block!important; }
-.ab-hello > img{ float:none!important; width:6.5rem!important; max-width:none!important; margin:0 0 1.2rem!important; }
-}
-@media (prefers-reduced-motion:reduce){ .ps-card::before, .ps-card h3 a, .mx-float{ transition:none; } }
-@media (max-width:860px){
-.ps-card{ grid-template-columns:1fr!important; }
-.ps-card .ps-meta{ grid-column:1!important; grid-row:auto!important; padding-top:0.5rem; }
-.ps-card .vis{ grid-column:1!important; grid-row:auto!important; max-width:22rem!important; margin-top:0.9rem!important; }
-.ps-card::before{ display:none; }
+
+.ab-hello > img{ float:left!important; width:44%!important; max-width:12rem!important; margin:0.3rem 1.1rem 0.5rem 0!important; }
+.ab-lede{ font-size:1.32rem!important; line-height:1.24!important; letter-spacing:-0.012em!important; max-width:none; }
+.mx-facts{ clear:both; font-size:0.83rem; }
+.ps-head{ gap:0.6rem 1rem; }
+.ps-head .cv-key{ order:3; flex-basis:100%; }
 }
 
 
-.mx-view{ display:inline-flex; gap:2px; margin:0 0 1.2rem; padding:3px; border:1px solid var(--line-strong); border-radius:5px; }
-.mx-view button{ all:unset; cursor:pointer; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.05em; padding:0.3rem 0.7rem; border-radius:3px; color:var(--ink-soft); }
+.mx-view{ display:inline-flex; gap:2px; margin:0 0 0 auto; padding:3px; align-self:center; border:1px solid var(--line-strong); border-radius:5px; }
+.mx-view button{ all:unset; cursor:pointer; font-family:var(--sans); font-size:0.84rem; padding:0.3rem 0.8rem; border-radius:3px; color:var(--ink-soft); }
 .mx-view button[aria-pressed="true"]{ background:var(--ink); color:var(--paper); }
 .mx-view button:focus-visible{ outline:2px solid var(--lamp); outline-offset:1px; }
 .ab-papers.mx-list .deck{ display:none!important; }
@@ -209,7 +161,7 @@ background:transparent!important; border:1px solid var(--line); transition:borde
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://sherytash.github.io/#page","url":"https://sherytash.github.io/","inLanguage":"en","mainEntity":{"@id":"https://sherytash.github.io/#person"}},{"@type":"Person","@id":"https://sherytash.github.io/#person","name":"Stefan Herytash","alternateName":"Dr. Stefan Herytash","jobTitle":"Assistant Professor","url":"https://sherytash.github.io/","image":{"@type":"ImageObject","url":"https://sherytash.github.io/assets/portrait-web.jpg"},"description":"Dr. Stefan Herytash is an AI researcher, a trained mathematician and Assistant Professor at the Institute for Strategy, Technology and Organization at WU Vienna. He studies how businesses and society can create value with AI.","worksFor":{"@type":"Organization","name":"Institute for Strategy, Technology and Organization","parentOrganization":{"@type":"CollegeOrUniversity","name":"WU Vienna","alternateName":"Vienna University of Economics and Business","url":"https://www.wu.ac.at/"}},"alumniOf":[{"@type":"CollegeOrUniversity","name":"LMU Munich","url":"https://www.lmu.de/"},{"@type":"CollegeOrUniversity","name":"University of Zurich","url":"https://www.uzh.ch/"},{"@type":"CollegeOrUniversity","name":"TU Wien","url":"https://www.tuwien.at/"}],"knowsAbout":["Post-AI institutions","AI-native methods","AI and how knowledge is produced and judged","Large language models as simulated research participants","Synthetic respondents in behavioral experiments","Science of science","Journal certification and peer review","Consumer behavior","Behavioral experiments in marketing","Marketing","Strategy","Innovation","Pay transparency and labor markets","Consumer wearables and health management"],"sameAs":["https://www.linkedin.com/in/stefan-herytash-606437253/","https://www.wu.ac.at/en/ifsto/institut/team/dr-stefan-herytash","https://orcid.org/0000-0002-6642-4397"],"identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"https://orcid.org/0000-0002-6642-4397"}}]}</script>
 <meta name="description" content="Stefan Herytash, AI researcher and Assistant Professor at WU Vienna. Research on how businesses and society can create value with AI.">
 <meta property="og:description" content="Stefan Herytash, AI researcher and Assistant Professor at WU Vienna. Research on how businesses and society can create value with AI.">
-<meta name="twitter:title" content="Stefan Herytash, Assistant Professor at WU Vienna">
+<meta name="twitter:title" content="Stefan Herytash, AI researcher and Assistant Professor at WU Vienna">
 <meta name="twitter:description" content="Stefan Herytash, AI researcher and Assistant Professor at WU Vienna. Research on how businesses and society can create value with AI.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Stefan Herytash">
@@ -220,7 +172,7 @@ background:transparent!important; border:1px solid var(--line); transition:borde
 <meta name="twitter:image:alt" content="Stefan Herytash, Assistant Professor at WU Vienna">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="page-doc page-about page-research">
+<body class="page-doc page-about page-research page-list">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="name" href="/"><span>Stefan Herytash</span></a>
@@ -241,16 +193,18 @@ background:transparent!important; border:1px solid var(--line); transition:borde
       <img decoding="async" src="/assets/portrait-about.jpg?v=08a3d33e" width="540" height="810" alt="Stefan Herytash">
       <div>
         <p class="ab-lede">I am an AI researcher and trained mathematician. I study how businesses and society can create value with AI. One stream asks how language models can simulate human behavior. The other asks how to integrate them into science and work to achieve what was out of reach before.</p>
-<p class="mx-facts"><span><b>Assistant Professor</b>, WU Vienna, 2026 – present</span><span><b>PhD, AI in Management</b>, LMU Munich, summa cum laude</span><span><b>MSc in Mathematics</b>, University of Zurich</span><span class="mx-cv"><a href="/cv/">CV</a><a href="/assets/stefan-herytash-cv.pdf?v=1537908f">PDF</a></span></p>
+<p class="mx-facts"><span><b>Assistant Professor</b>, WU Vienna, 2026 – present</span><span><b>Visiting Scholar</b>, Stanford University, Jan – Mar 2027</span><span><b>PhD, AI in Management</b>, LMU Munich, summa cum laude</span><span><b>MSc in Mathematics</b>, University of Zurich</span><span class="mx-cv"><a href="/cv/">CV</a><a href="/assets/stefan-herytash-cv.pdf?v=93c790dc">PDF</a></span></p>
       </div>
     </section>
     <section class="ab-papers" id="papers" aria-labelledby="ab-papers-h">
-      <h2 id="ab-papers-h">Research</h2>
-      <p class="cv-key" role="group" aria-label="Research themes"><span class="cv-cl cv-cl-ai"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg>AI-native methods</span><span class="cv-cl cv-cl-sci"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg>Post-AI institutions</span></p>
+      <div class="ps-head">
+        <h2 id="ab-papers-h">Research</h2>
+        <p class="cv-key" role="group" aria-label="Research themes"><span class="cv-cl cv-cl-ai"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg>AI-native methods</span><span class="cv-cl cv-cl-sci"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg>Post-AI institutions</span></p>
+      </div>
       <div class="deck" data-deck hidden>
         <div class="deck-table"></div>
       </div>
-    <section class="ps-group" aria-labelledby="ps-0"><h2 id="ps-0">Revise &amp; Resubmit</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/ai-simulations/"><i>When and How to Integrate AI Simulations into Behavioral Experimentation</i></a></h3><p class="ps-meta">Herytash, S. · Revise &amp; Resubmit at International Journal of Research in Marketing (AJG 4).</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="ai-simulations" aria-label="Decision flowchart for choosing among LLM-only, hybrid and human-only designs. Bars: cost against the human-only budget. The 2–33% saving is the paper’s illustration at alignments 0.25 to 0.65; the alignment is measured in a pilot, not assumed.">
+    <section class="ps-group" aria-labelledby="ps-0"><h2 id="ps-0">Revise &amp; Resubmit</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/ai-simulations/"><i>When and How to Integrate AI Simulations into Behavioral Experimentation</i></a></h3><p class="ps-meta">Herytash, S. · Revise &amp; Resubmit at International Journal of Research in Marketing (AJG 4), revision submitted.</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="ai-simulations" aria-label="Decision flowchart for choosing among LLM-only, hybrid and human-only designs. Bars: cost against the human-only budget. The 2–33% saving is the paper’s illustration at alignments 0.25 to 0.65; the alignment is measured in a pilot, not assumed.">
 <svg class="vis-svg" viewBox="0 0 320 262" role="img" aria-labelledby="ai-simulations-vis-t ai-simulations-vis-d">
   <title id="ai-simulations-vis-t">Decision flowchart for choosing between LLM-only, hybrid and human-only designs</title>
   <desc id="ai-simulations-vis-d">If only the direction of an effect is needed, use the LLM simulation alone: it costs about nothing and ranks, nothing more. If the magnitude is needed, estimate the human–LLM alignment in a pilot. Above 0.10 use the hybrid prediction-powered design, which is unbiased and costs 2 to 33 percent less than a human-only study under the paper's illustrative alignments; otherwise use humans only, at the full budget.</desc>
@@ -316,8 +270,8 @@ background:transparent!important; border:1px solid var(--line); transition:borde
   <text class="vis-label" x="180" y="226" text-anchor="middle">panel estimate Q̄</text>
 </svg>
 </figure></li></ul></section>
-    <section class="ps-group" aria-labelledby="ps-2"><h2 id="ps-2">Submitted</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><a href="/papers/ai-sounding/"><i>Sounding like AI Costs Ratings, Even for Strong Papers</i></a></h3><p class="ps-meta">Herytash, S. · Submitted to Research Policy (FT50) as a Research Note.</p></li></ul></section>
-    <section class="ps-group" aria-labelledby="ps-3"><h2 id="ps-3">In Preparation</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Language Model Crowds Add to Expert Forecasts of Effect Sizes</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Should Get Smartwatch Heart Alerts Depends on What the Watch Finds</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Innovates When AI Writes the Code</i></span></h3><p class="ps-meta">Herytash, S., Lettl, C.</p></li><li class="ps-card"><h3><span><i>Hiring After Sharp and Slow Losses</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Silicon Sampler: Running Survey Experiments With Language-Model Respondents, With Recorded Safeguards and Human Anchors</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/psych-201/"><i>Post-training Makes Large Language Models Less Human-like</i></a></h3><p class="ps-meta">Binz, M., Akata, E., … Herytash, S., … Schulz, E. (79 authors) · arXiv:2605.07632. Preprint. Introduces the Psych-201 dataset.</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="psych-201" aria-label="Experiment embeddings. Experiments in Psych-201 (filled) cover more of the space than Psych-101 (open); first two principal components of the experiment embeddings, from the paper. Psych-201: 208,021 participants, 25,906,599 behavioural responses.">
+    <section class="ps-group" aria-labelledby="ps-2"><h2 id="ps-2">Submitted</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><a href="/papers/ai-sounding/"><i>Sounding like AI Costs Ratings, Even for Strong Papers</i></a></h3><p class="ps-meta">Herytash, S. · Submitted to Research Policy (FT50) as a Research Note.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Running Qualtrics Studies With Language-Model Respondents Using Silicon Sampler</i></span></h3><p class="ps-meta">Herytash, S. · Submitted to Behavior Research Methods.</p></li></ul></section>
+    <section class="ps-group" aria-labelledby="ps-3"><h2 id="ps-3">In Preparation</h2><ul class="ps-list"><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><span><i>Language Model Crowds Add to Expert Forecasts of Effect Sizes</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Should Get Smartwatch Heart Alerts Depends on What the Watch Finds</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-sci" title="Post-AI institutions"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></svg><span class="vh">Post-AI institutions</span></span><span><i>Who Innovates When AI Writes the Code</i></span></h3><p class="ps-meta">Herytash, S., Lettl, C.</p></li><li class="ps-card"><h3><span><i>Hiring After Sharp and Slow Losses</i></span></h3><p class="ps-meta">Herytash, S.</p></li><li class="ps-card"><h3><span class="cv-cl cv-cl-ai" title="AI-native methods"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg><span class="vh">AI-native methods</span></span><a href="/papers/psych-201/"><i>Post-training Makes Large Language Models Less Human-like</i></a></h3><p class="ps-meta">Binz, M., Akata, E., … Herytash, S., … Schulz, E. (79 authors) · arXiv:2605.07632. Preprint. Introduces the Psych-201 dataset.</p><figure class="vis" style="--fig:var(--cl-ai)" style="--fig:var(--cl-ai)" data-vis="psych-201" aria-label="Experiment embeddings. Experiments in Psych-201 (filled) cover more of the space than Psych-101 (open); first two principal components of the experiment embeddings, from the paper. Psych-201: 208,021 participants, 25,906,599 behavioural responses.">
 <svg class="vis-svg" viewBox="0 0 320 176" role="img" aria-labelledby="psych-201-vis-t psych-201-vis-d">
   <title id="psych-201-vis-t">Experiment embeddings</title>
   <desc id="psych-201-vis-d">Scatter of experiments on the first two principal components of their embeddings: 101 Psych-201 experiments as filled dots and 44 Psych-101 experiments as open rings. The filled dots cover a wider area of the plane than the rings. Digitised from the paper's figure.</desc>
@@ -363,7 +317,7 @@ background:transparent!important; border:1px solid var(--line); transition:borde
 
   <script src="/assets/site.js?v=8756ebca" defer></script>
   <script src="/assets/deck.js?v=cfc3be1d" defer></script>
-  <script src="/assets/papers-view.js?v=e7185b2e" defer></script>
+  <script src="/assets/papers-view.js?v=6e5d8533" defer></script>
 
 
 

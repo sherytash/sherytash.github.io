@@ -4,7 +4,7 @@
 const papers = document.querySelector('.ab-papers');
 if (!papers) return;
 const groups = [...papers.querySelectorAll('.ps-group')];
-const h = papers.querySelector(':scope > h2');
+const h = papers.querySelector('h2');
 
 const view = document.createElement('div');
 view.className = 'mx-view'; view.setAttribute('role', 'group'); view.setAttribute('aria-label', 'Show papers as');
