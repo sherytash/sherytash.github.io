@@ -16,7 +16,6 @@ He studies how businesses and society can create value with AI. One stream asks 
 - Herytash, S., After the Fax Machine Burns: Journal Certification When Everything Is Published. Under review at Management Science (FT50) as a Discussion Paper, in response to Bhargava et al. (2026) and Terwiesch (2026).
 - Herytash, S., Sounding like AI Costs Ratings, Even for Strong Papers. Submitted to Research Policy (FT50) as a Research Note.
 - Herytash, S., Running Qualtrics Studies With Language-Model Respondents Using Silicon Sampler. Submitted to Behavior Research Methods.
-- Herytash, S., Language Model Crowds Add to Expert Forecasts of Effect Sizes. In preparation.
 - Herytash, S., Who Should Get Smartwatch Heart Alerts Depends on What the Watch Finds. In preparation.
 - Herytash, S., Lettl, C., Who Innovates When AI Writes the Code. In preparation.
 - Herytash, S., Hiring After Sharp and Slow Losses. In preparation.
